@@ -1,22 +1,23 @@
 openapi: 3.1.0
 info:
-  # Do not change the title, if the title changes, the import paths will be broken
   title: Api
   version: 0.1.0
-  description: API specification
+  description: API specification for Zain Manzoor & Co construction website
 servers:
   - url: /api
     description: Base API path
 tags:
   - name: health
-    description: Health operations
+  - name: auth
+  - name: projects
+  - name: services
+  - name: content
 paths:
   /healthz:
     get:
       operationId: healthCheck
       tags: [health]
       summary: Health check
-      description: Returns server health status
       responses:
         "200":
           description: Healthy
@@ -24,6 +25,270 @@ paths:
             application/json:
               schema:
                 $ref: "#/components/schemas/HealthStatus"
+
+  /auth/login:
+    post:
+      operationId: login
+      tags: [auth]
+      summary: Admin login
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/LoginBody"
+      responses:
+        "200":
+          description: Logged in
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/AuthState"
+        "401":
+          description: Invalid credentials
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+  /auth/logout:
+    post:
+      operationId: logout
+      tags: [auth]
+      summary: Admin logout
+      responses:
+        "200":
+          description: Logged out
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/AuthState"
+  /auth/me:
+    get:
+      operationId: getAuthState
+      tags: [auth]
+      summary: Current auth state
+      responses:
+        "200":
+          description: Auth state
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/AuthState"
+
+  /projects:
+    get:
+      operationId: listProjects
+      tags: [projects]
+      summary: List projects, optionally filtered by category
+      parameters:
+        - in: query
+          name: category
+          required: false
+          schema:
+            $ref: "#/components/schemas/ProjectCategory"
+      responses:
+        "200":
+          description: Projects
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/Project"
+    post:
+      operationId: createProject
+      tags: [projects]
+      summary: Create a project (admin)
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/ProjectInput"
+      responses:
+        "201":
+          description: Created
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Project"
+  /projects/summary:
+    get:
+      operationId: getProjectsSummary
+      tags: [projects]
+      summary: Projects grouped by category with counts
+      responses:
+        "200":
+          description: Summary
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ProjectsSummary"
+  /projects/{id}:
+    parameters:
+      - in: path
+        name: id
+        required: true
+        schema:
+          type: integer
+    get:
+      operationId: getProject
+      tags: [projects]
+      summary: Get project by id
+      responses:
+        "200":
+          description: Project
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Project"
+        "404":
+          description: Not found
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+    patch:
+      operationId: updateProject
+      tags: [projects]
+      summary: Update a project (admin)
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/ProjectInput"
+      responses:
+        "200":
+          description: Updated
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Project"
+    delete:
+      operationId: deleteProject
+      tags: [projects]
+      summary: Delete a project (admin)
+      responses:
+        "204":
+          description: Deleted
+
+  /services:
+    get:
+      operationId: listServices
+      tags: [services]
+      summary: List services
+      responses:
+        "200":
+          description: Services
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/Service"
+    post:
+      operationId: createService
+      tags: [services]
+      summary: Create a service (admin)
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/ServiceInput"
+      responses:
+        "201":
+          description: Created
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Service"
+  /services/{id}:
+    parameters:
+      - in: path
+        name: id
+        required: true
+        schema:
+          type: integer
+    get:
+      operationId: getService
+      tags: [services]
+      summary: Get service by id
+      responses:
+        "200":
+          description: Service
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Service"
+        "404":
+          description: Not found
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+    patch:
+      operationId: updateService
+      tags: [services]
+      summary: Update a service (admin)
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/ServiceInput"
+      responses:
+        "200":
+          description: Updated
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Service"
+    delete:
+      operationId: deleteService
+      tags: [services]
+      summary: Delete a service (admin)
+      responses:
+        "204":
+          description: Deleted
+
+  /content/{key}:
+    parameters:
+      - in: path
+        name: key
+        required: true
+        schema:
+          type: string
+    get:
+      operationId: getContent
+      tags: [content]
+      summary: Get a site content block by key (about, hero, career, contact, footer)
+      responses:
+        "200":
+          description: Content block
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ContentBlock"
+    put:
+      operationId: upsertContent
+      tags: [content]
+      summary: Update a site content block (admin)
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/ContentInput"
+      responses:
+        "200":
+          description: Updated
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ContentBlock"
+
 components:
   schemas:
     HealthStatus:
@@ -31,6 +296,190 @@ components:
       properties:
         status:
           type: string
-      required:
-        - status
+      required: [status]
 
+    ErrorResponse:
+      type: object
+      properties:
+        error:
+          type: string
+      required: [error]
+
+    LoginBody:
+      type: object
+      properties:
+        password:
+          type: string
+      required: [password]
+
+    AuthState:
+      type: object
+      properties:
+        isAdmin:
+          type: boolean
+      required: [isAdmin]
+
+    ProjectCategory:
+      type: string
+      enum: [completed, in_progress, upcoming]
+
+    Project:
+      type: object
+      properties:
+        id:
+          type: integer
+        title:
+          type: string
+        slug:
+          type: string
+        category:
+          $ref: "#/components/schemas/ProjectCategory"
+        location:
+          type: string
+        client:
+          type: string
+        shortDescription:
+          type: string
+        description:
+          type: string
+        coverImage:
+          type: string
+        gallery:
+          type: array
+          items:
+            type: string
+        scope:
+          type: array
+          items:
+            type: string
+        startDate:
+          type: string
+        endDate:
+          type: string
+        progress:
+          type: integer
+        value:
+          type: string
+        createdAt:
+          type: string
+      required: [id, title, slug, category, shortDescription, description, coverImage, gallery, scope, createdAt]
+
+    ProjectInput:
+      type: object
+      properties:
+        title:
+          type: string
+        slug:
+          type: string
+        category:
+          $ref: "#/components/schemas/ProjectCategory"
+        location:
+          type: string
+        client:
+          type: string
+        shortDescription:
+          type: string
+        description:
+          type: string
+        coverImage:
+          type: string
+        gallery:
+          type: array
+          items:
+            type: string
+        scope:
+          type: array
+          items:
+            type: string
+        startDate:
+          type: string
+        endDate:
+          type: string
+        progress:
+          type: integer
+        value:
+          type: string
+      required: [title, category, shortDescription, description, coverImage]
+
+    ProjectsSummary:
+      type: object
+      properties:
+        completed:
+          type: integer
+        inProgress:
+          type: integer
+        upcoming:
+          type: integer
+        total:
+          type: integer
+      required: [completed, inProgress, upcoming, total]
+
+    Service:
+      type: object
+      properties:
+        id:
+          type: integer
+        title:
+          type: string
+        slug:
+          type: string
+        shortDescription:
+          type: string
+        description:
+          type: string
+        icon:
+          type: string
+        image:
+          type: string
+        features:
+          type: array
+          items:
+            type: string
+        order:
+          type: integer
+        createdAt:
+          type: string
+      required: [id, title, slug, shortDescription, description, image, features, createdAt]
+
+    ServiceInput:
+      type: object
+      properties:
+        title:
+          type: string
+        slug:
+          type: string
+        shortDescription:
+          type: string
+        description:
+          type: string
+        icon:
+          type: string
+        image:
+          type: string
+        features:
+          type: array
+          items:
+            type: string
+        order:
+          type: integer
+      required: [title, shortDescription, description, image]
+
+    ContentBlock:
+      type: object
+      properties:
+        key:
+          type: string
+        data:
+          type: object
+          additionalProperties: true
+        updatedAt:
+          type: string
+      required: [key, data]
+
+    ContentInput:
+      type: object
+      properties:
+        data:
+          type: object
+          additionalProperties: true
+      required: [data]

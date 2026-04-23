@@ -24,10 +24,10 @@ function ProjectCardImpl({ project, onEdit }: ProjectCardProps) {
 
   const getStatusColor = (category: string) => {
     switch (category) {
-      case "completed": return "bg-green-500/10 text-green-700 hover:bg-green-500/20 border-green-500/20";
-      case "in_progress": return "bg-accent/10 text-accent hover:bg-accent/20 border-accent/20";
-      case "upcoming": return "bg-orange-500/10 text-orange-700 hover:bg-orange-500/20 border-orange-500/20";
-      default: return "bg-gray-100 text-gray-700";
+      case "completed": return "bg-green-600 text-white hover:bg-green-700 border-green-700";
+      case "in_progress": return "bg-blue-600 text-white hover:bg-blue-700 border-blue-700";
+      case "upcoming": return "bg-orange-500 text-white hover:bg-orange-600 border-orange-600";
+      default: return "bg-gray-700 text-white border-gray-800";
     }
   };
 
@@ -63,18 +63,18 @@ function ProjectCardImpl({ project, onEdit }: ProjectCardProps) {
           </Badge>
         </div>
         {isAdmin && (
-          <div className="absolute top-4 right-4 z-10 flex items-center gap-2 opacity-0 group-hover:opacity-100 transition-opacity bg-background/90 p-1.5 rounded-lg backdrop-blur-sm">
+          <div className="absolute top-4 right-4 z-10 flex items-center gap-1.5 opacity-0 group-hover:opacity-100 transition-opacity">
             {onEdit && (
-              <Button size="icon" variant="ghost" className="h-8 w-8 text-secondary-foreground" onClick={() => onEdit(project)} title="Edit">
+              <Button size="icon" className="h-9 w-9 bg-white text-gray-900 hover:bg-gray-100 shadow-md border border-gray-200" onClick={() => onEdit(project)} title="Edit">
                 <Edit className="h-4 w-4" />
               </Button>
             )}
             <ChangeCategoryPopover project={project}>
-              <Button size="icon" variant="ghost" className="h-8 w-8 text-secondary-foreground" title="Change category">
+              <Button size="icon" className="h-9 w-9 bg-blue-600 text-white hover:bg-blue-700 shadow-md" title="Change category">
                 <Settings2 className="h-4 w-4" />
               </Button>
             </ChangeCategoryPopover>
-            <Button size="icon" variant="ghost" className="h-8 w-8 text-destructive hover:bg-destructive/10 hover:text-destructive" onClick={handleDelete} title="Delete">
+            <Button size="icon" className="h-9 w-9 bg-red-600 text-white hover:bg-red-700 shadow-md" onClick={handleDelete} title="Delete">
               <Trash className="h-4 w-4" />
             </Button>
           </div>

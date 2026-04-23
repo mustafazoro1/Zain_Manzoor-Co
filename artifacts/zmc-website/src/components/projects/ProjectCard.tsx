@@ -48,31 +48,32 @@ export function ProjectCard({ project, onEdit }: ProjectCardProps) {
   };
 
   return (
-    <Card className="overflow-hidden flex flex-col h-full border-border/50 hover:shadow-lg transition-shadow duration-300">
-      <div className="relative h-56 overflow-hidden bg-muted group/img">
-        <img 
-          src={project.coverImage || "/seed/excavators.jpg"} 
-          alt={project.title} 
-          className="w-full h-full object-cover transition-transform duration-500 ease-out group-hover/img:scale-105"
+    <Card className="flex flex-col h-full border-border/50 hover:shadow-lg transition-all duration-300 overflow-hidden group">
+      <div className="h-56 overflow-hidden relative bg-muted">
+        <img
+          src={project.coverImage || "/seed/excavators.jpg"}
+          alt={project.title}
+          className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
         />
+        <div className="absolute inset-0 bg-black/20 group-hover:bg-black/10 transition-colors" />
         <div className="absolute top-4 left-4 z-10">
           <Badge className={`${getStatusColor(project.category)} backdrop-blur-md`}>
             {getStatusLabel(project.category)}
           </Badge>
         </div>
         {isAdmin && (
-          <div className="absolute top-4 right-4 z-10 flex items-center gap-1 bg-white p-1 rounded-lg shadow-md border border-border">
+          <div className="absolute top-4 right-4 z-10 flex items-center gap-2 opacity-0 group-hover:opacity-100 transition-opacity bg-background/90 p-1.5 rounded-lg backdrop-blur-sm">
             {onEdit && (
-              <Button size="icon" variant="ghost" className="h-8 w-8 text-foreground hover:bg-muted" onClick={() => onEdit(project)} title="Edit">
+              <Button size="icon" variant="ghost" className="h-8 w-8 text-secondary-foreground" onClick={() => onEdit(project)} title="Edit">
                 <Edit className="h-4 w-4" />
               </Button>
             )}
             <ChangeCategoryPopover project={project}>
-              <Button size="icon" variant="ghost" className="h-8 w-8 text-foreground hover:bg-muted" title="Change category">
+              <Button size="icon" variant="ghost" className="h-8 w-8 text-secondary-foreground" title="Change category">
                 <Settings2 className="h-4 w-4" />
               </Button>
             </ChangeCategoryPopover>
-            <Button size="icon" variant="ghost" className="h-8 w-8 text-destructive hover:text-destructive hover:bg-destructive/10" onClick={handleDelete} title="Delete">
+            <Button size="icon" variant="ghost" className="h-8 w-8 text-destructive hover:bg-destructive/10 hover:text-destructive" onClick={handleDelete} title="Delete">
               <Trash className="h-4 w-4" />
             </Button>
           </div>

@@ -69,21 +69,19 @@ export default function AdminDashboardPage() {
 
             <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
               {projects?.map(project => (
-                <Card key={project.id} className="overflow-hidden">
+                <Card key={project.id} className="overflow-hidden flex flex-col">
                   <div className="h-32 bg-muted relative">
                     <img src={project.coverImage || "/seed/excavators.jpg"} className="w-full h-full object-cover" alt="" />
-                    <Badge className={`absolute top-2 left-2 ${getStatusColor(project.category)}`}>
+                    <Badge className={`absolute top-2 left-2 ${getStatusColor(project.category)} backdrop-blur-md`}>
                       {getStatusLabel(project.category)}
                     </Badge>
                   </div>
-                  <CardHeader className="p-4 pb-2">
-                    <CardTitle className="text-base line-clamp-1">{project.title}</CardTitle>
-                  </CardHeader>
-                  <CardContent className="p-4 pt-0 flex justify-end">
-                    <Button size="sm" variant="secondary" onClick={() => handleEditProject(project)}>
+                  <div className="p-4 flex items-center justify-between gap-3">
+                    <h3 className="text-base font-semibold line-clamp-1 flex-1 min-w-0">{project.title}</h3>
+                    <Button size="sm" variant="secondary" className="shrink-0" onClick={() => handleEditProject(project)}>
                       <Edit2 className="h-4 w-4 mr-2" /> Edit
                     </Button>
-                  </CardContent>
+                  </div>
                 </Card>
               ))}
             </div>
@@ -100,18 +98,16 @@ export default function AdminDashboardPage() {
 
             <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
               {services?.map(service => (
-                <Card key={service.id} className="overflow-hidden">
+                <Card key={service.id} className="overflow-hidden flex flex-col">
                   <div className="h-32 bg-muted relative">
                     <img src={service.image || "/seed/fleet.jpg"} className="w-full h-full object-cover" alt="" />
                   </div>
-                  <CardHeader className="p-4 pb-2">
-                    <CardTitle className="text-base line-clamp-1">{service.title}</CardTitle>
-                  </CardHeader>
-                  <CardContent className="p-4 pt-0 flex justify-end">
-                    <Button size="sm" variant="secondary" onClick={() => handleEditService(service)}>
+                  <div className="p-4 flex items-center justify-between gap-3">
+                    <h3 className="text-base font-semibold line-clamp-1 flex-1 min-w-0">{service.title}</h3>
+                    <Button size="sm" variant="secondary" className="shrink-0" onClick={() => handleEditService(service)}>
                       <Edit2 className="h-4 w-4 mr-2" /> Edit
                     </Button>
-                  </CardContent>
+                  </div>
                 </Card>
               ))}
             </div>

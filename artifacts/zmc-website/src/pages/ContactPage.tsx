@@ -48,7 +48,12 @@ export default function ContactPage() {
               <Mail className="h-6 w-6" />
             </div>
             <h3 className="font-bold text-lg mb-2">Email</h3>
-            <a href={`mailto:${email}`} className="text-muted-foreground font-medium hover:text-accent transition-colors break-all">{email}</a>
+            <a
+              href={`https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(email)}`}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-muted-foreground font-medium hover:text-accent transition-colors break-all"
+            >{email}</a>
           </div>
 
           <div className="bg-card p-8 rounded-2xl border border-border/50 shadow-lg text-center flex flex-col items-center group hover:border-accent/50 transition-colors">
@@ -76,7 +81,11 @@ export default function ContactPage() {
             </div>
           </div>
           <div className="flex flex-col sm:flex-row md:flex-col gap-3">
-            <a href={`mailto:${email}`}>
+            <a
+              href={`https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(email)}`}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
               <Button size="lg" className="bg-accent text-white hover:bg-accent/90 w-full sm:w-auto md:w-full h-12">
                 <Mail className="h-4 w-4 mr-2" /> Email Us
               </Button>

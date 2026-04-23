@@ -46,14 +46,22 @@ export default function CareersPage() {
           <div className="pt-8 border-t border-border/50">
             <h3 className="text-2xl font-bold mb-6">Ready to apply?</h3>
             <a
-              href={`mailto:${content.applicationEmail}?subject=${encodeURIComponent("Job Application — ZMC")}`}
+              href={`https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(content.applicationEmail || "")}&su=${encodeURIComponent("Job Application — ZMC")}`}
+              target="_blank"
+              rel="noopener noreferrer"
             >
               <Button size="lg" className="bg-accent text-white hover:bg-accent/90 h-14 px-8 text-base">
                 <Mail className="mr-2 h-5 w-5" /> {content.ctaLabel}
               </Button>
             </a>
             <p className="mt-4 text-sm text-muted-foreground">
-              Send your resume to <a href={`mailto:${content.applicationEmail}`} className="font-medium text-foreground hover:text-accent transition-colors">{content.applicationEmail}</a>
+              Send your resume to{" "}
+              <a
+                href={`https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(content.applicationEmail || "")}`}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="font-medium text-foreground hover:text-accent transition-colors"
+              >{content.applicationEmail}</a>
             </p>
           </div>
         </div>

@@ -70,11 +70,13 @@ export default function AdminDashboardPage() {
             <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
               {projects?.map(project => (
                 <Card key={project.id} className="overflow-hidden flex flex-col">
-                  <div className="h-32 bg-muted relative">
+                  <div className="h-32 bg-muted relative overflow-hidden">
                     <img src={project.coverImage || "/seed/excavators.jpg"} className="w-full h-full object-cover" alt="" />
-                    <Badge className={`absolute top-2 left-2 ${getStatusColor(project.category)} backdrop-blur-md`}>
-                      {getStatusLabel(project.category)}
-                    </Badge>
+                    <div className="absolute top-2 left-2 z-10">
+                      <Badge className={`${getStatusColor(project.category)} backdrop-blur-md shadow-sm`}>
+                        {getStatusLabel(project.category)}
+                      </Badge>
+                    </div>
                   </div>
                   <div className="p-4 flex items-center justify-between gap-3">
                     <h3 className="text-base font-semibold line-clamp-1 flex-1 min-w-0">{project.title}</h3>

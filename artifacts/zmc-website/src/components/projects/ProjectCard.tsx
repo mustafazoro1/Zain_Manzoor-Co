@@ -48,12 +48,12 @@ export function ProjectCard({ project, onEdit }: ProjectCardProps) {
   };
 
   return (
-    <Card className="overflow-hidden group/card flex flex-col h-full border-border/50 hover:shadow-lg transition-shadow duration-300">
-      <div className="relative h-56 overflow-hidden bg-muted">
+    <Card className="overflow-hidden flex flex-col h-full border-border/50 hover:shadow-lg transition-shadow duration-300">
+      <div className="relative h-56 overflow-hidden bg-muted group/img">
         <img 
           src={project.coverImage || "/seed/excavators.jpg"} 
           alt={project.title} 
-          className="w-full h-full object-cover transition-transform duration-500 ease-out group-hover/card:scale-105"
+          className="w-full h-full object-cover transition-transform duration-500 ease-out group-hover/img:scale-105"
         />
         <div className="absolute top-4 left-4 z-10">
           <Badge className={`${getStatusColor(project.category)} backdrop-blur-md`}>

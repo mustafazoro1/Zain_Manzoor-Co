@@ -1,3 +1,4 @@
+import { memo } from "react";
 import { Link } from "wouter";
 import { Project } from "@workspace/api-client-react/src/generated/api.schemas";
 import { Card, CardContent, CardFooter, CardHeader } from "@/components/ui/card";
@@ -16,7 +17,7 @@ interface ProjectCardProps {
   onEdit?: (project: Project) => void;
 }
 
-export function ProjectCard({ project, onEdit }: ProjectCardProps) {
+function ProjectCardImpl({ project, onEdit }: ProjectCardProps) {
   const { isAdmin } = useAdmin();
   const queryClient = useQueryClient();
   const deleteProject = useDeleteProject();
@@ -117,3 +118,16 @@ export function ProjectCard({ project, onEdit }: ProjectCardProps) {
     </Card>
   );
 }
+
+export const ProjectCard = memo(ProjectCardImpl, (prev, next) => {
+  return (
+    prev.onEdit === next.onEdit &&
+    prev.project.id === next.project.id &&
+    prev.project.title === next.project.title &&
+    prev.project.coverImage === next.project.coverImage &&
+    prev.project.shortDescription === next.project.shortDescription &&
+    prev.project.location === next.project.location &&
+    prev.project.category === next.project.category &&
+    prev.project.progress === next.project.progress
+  );
+});

@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, useCallback } from "react";
 import { useParams, Link, Redirect } from "wouter";
 import { useListProjects, getListProjectsQueryKey } from "@workspace/api-client-react";
 import { ProjectCategory, Project } from "@workspace/api-client-react/src/generated/api.schemas";
@@ -27,15 +27,15 @@ export default function ProjectsCategoryPage() {
     query: { queryKey: getListProjectsQueryKey({ category }) }
   });
 
-  const handleEdit = (project: Project) => {
+  const handleEdit = useCallback((project: Project) => {
     setEditingProject(project);
     setIsDialogOpen(true);
-  };
+  }, []);
 
-  const handleCreate = () => {
+  const handleCreate = useCallback(() => {
     setEditingProject(null);
     setIsDialogOpen(true);
-  };
+  }, []);
 
   const titleMap = {
     completed: "Completed Projects",

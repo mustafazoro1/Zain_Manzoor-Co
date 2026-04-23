@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, useCallback } from "react";
 import { Link } from "wouter";
 import { useListProjects, getListProjectsQueryKey } from "@workspace/api-client-react";
 import { Button } from "@/components/ui/button";
@@ -18,15 +18,15 @@ export default function ProjectsIndexPage() {
     query: { queryKey: getListProjectsQueryKey() }
   });
 
-  const handleEdit = (project: Project) => {
+  const handleEdit = useCallback((project: Project) => {
     setEditingProject(project);
     setIsDialogOpen(true);
-  };
+  }, []);
 
-  const handleCreate = () => {
+  const handleCreate = useCallback(() => {
     setEditingProject(null);
     setIsDialogOpen(true);
-  };
+  }, []);
 
   const completed = projects?.filter(p => p.category === "completed") || [];
   const inProgress = projects?.filter(p => p.category === "in_progress") || [];

@@ -29,10 +29,10 @@ export default function AdminDashboardPage() {
 
   const getStatusColor = (category: string) => {
     switch (category) {
-      case "completed": return "bg-green-600 text-white border-green-700";
-      case "in_progress": return "bg-blue-600 text-white border-blue-700";
-      case "upcoming": return "bg-orange-500 text-white border-orange-600";
-      default: return "bg-gray-700 text-white";
+      case "completed": return "bg-green-600/75 text-white border-transparent rounded-full px-3";
+      case "in_progress": return "bg-blue-600/75 text-white border-transparent rounded-full px-3";
+      case "upcoming": return "bg-orange-500/75 text-white border-transparent rounded-full px-3";
+      default: return "bg-gray-700/75 text-white border-transparent rounded-full px-3";
     }
   };
 

@@ -24,10 +24,10 @@ function ProjectCardImpl({ project, onEdit }: ProjectCardProps) {
 
   const getStatusColor = (category: string) => {
     switch (category) {
-      case "completed": return "bg-green-600 text-white hover:bg-green-700 border-green-700";
-      case "in_progress": return "bg-blue-600 text-white hover:bg-blue-700 border-blue-700";
-      case "upcoming": return "bg-orange-500 text-white hover:bg-orange-600 border-orange-600";
-      default: return "bg-gray-700 text-white border-gray-800";
+      case "completed": return "bg-green-600/75 text-white hover:bg-green-600/85 border-transparent rounded-full px-3";
+      case "in_progress": return "bg-blue-600/75 text-white hover:bg-blue-600/85 border-transparent rounded-full px-3";
+      case "upcoming": return "bg-orange-500/75 text-white hover:bg-orange-500/85 border-transparent rounded-full px-3";
+      default: return "bg-gray-700/75 text-white border-transparent rounded-full px-3";
     }
   };
 

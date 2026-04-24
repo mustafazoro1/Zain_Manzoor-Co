@@ -26,6 +26,15 @@ export default function ProjectsCategoryPage() {
   const { data: projects, isLoading } = useListProjects({ category }, {
     query: { queryKey: getListProjectsQueryKey({ category }) }
   });
+  const normalizedProjects: Project[] = Array.isArray(projects)
+    ? projects
+    : Array.isArray((projects as { data?: unknown })?.data)
+      ? ((projects as { data: Project[] }).data ?? [])
+      : Array.isArray((projects as { projects?: unknown })?.projects)
+        ? ((projects as { projects: Project[] }).projects ?? [])
+        : Array.isArray((projects as { items?: unknown })?.items)
+          ? ((projects as { items: Project[] }).items ?? [])
+          : [];
 
   const handleEdit = useCallback((project: Project) => {
     setEditingProject(project);
@@ -71,9 +80,9 @@ export default function ProjectsCategoryPage() {
           <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
             {[1, 2, 3, 4, 5, 6].map(i => <Skeleton key={i} className="h-96 w-full rounded-xl" />)}
           </div>
-        ) : projects && projects.length > 0 ? (
+        ) : normalizedProjects.length > 0 ? (
           <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
-            {projects.map(p => (
+            {normalizedProjects.map(p => (
               <ProjectCard key={p.id} project={p} onEdit={handleEdit} />
             ))}
           </div>

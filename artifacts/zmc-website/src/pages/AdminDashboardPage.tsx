@@ -19,6 +19,24 @@ export default function AdminDashboardPage() {
 
   const { data: projects } = useListProjects();
   const { data: services } = useListServices();
+  const normalizedProjects: Project[] = Array.isArray(projects)
+    ? projects
+    : Array.isArray((projects as { data?: unknown })?.data)
+      ? ((projects as { data: Project[] }).data ?? [])
+      : Array.isArray((projects as { projects?: unknown })?.projects)
+        ? ((projects as { projects: Project[] }).projects ?? [])
+        : Array.isArray((projects as { items?: unknown })?.items)
+          ? ((projects as { items: Project[] }).items ?? [])
+          : [];
+  const normalizedServices: Service[] = Array.isArray(services)
+    ? services
+    : Array.isArray((services as { data?: unknown })?.data)
+      ? ((services as { data: Service[] }).data ?? [])
+      : Array.isArray((services as { services?: unknown })?.services)
+        ? ((services as { services: Service[] }).services ?? [])
+        : Array.isArray((services as { items?: unknown })?.items)
+          ? ((services as { items: Service[] }).items ?? [])
+          : [];
 
   const handleEditProject = (p?: Project) => setEditingProject(p || null);
   const handleEditService = (s?: Service) => setEditingService(s || null);
@@ -61,14 +79,14 @@ export default function AdminDashboardPage() {
           {/* PROJECTS TAB */}
           <TabsContent value="projects" className="space-y-6">
             <div className="flex justify-between items-center bg-card p-4 rounded-xl border border-border/50">
-              <div className="font-medium text-lg">Manage Projects ({projects?.length || 0})</div>
+              <div className="font-medium text-lg">Manage Projects ({normalizedProjects.length})</div>
               <Button onClick={() => handleEditProject()}>
                 <Plus className="h-4 w-4 mr-2" /> Add Project
               </Button>
             </div>
 
             <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
-              {projects?.map(project => (
+              {normalizedProjects.map(project => (
                 <Card key={project.id} className="overflow-hidden flex flex-col">
                   <div className="h-32 bg-muted relative overflow-hidden">
                     <img src={project.coverImage || "/seed/excavators.jpg"} className="w-full h-full object-cover" alt="" />
@@ -92,14 +110,14 @@ export default function AdminDashboardPage() {
           {/* SERVICES TAB */}
           <TabsContent value="services" className="space-y-6">
             <div className="flex justify-between items-center bg-card p-4 rounded-xl border border-border/50">
-              <div className="font-medium text-lg">Manage Services ({services?.length || 0})</div>
+              <div className="font-medium text-lg">Manage Services ({normalizedServices.length})</div>
               <Button onClick={() => handleEditService()}>
                 <Plus className="h-4 w-4 mr-2" /> Add Service
               </Button>
             </div>
 
             <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
-              {services?.map(service => (
+              {normalizedServices.map(service => (
                 <Card key={service.id} className="overflow-hidden flex flex-col">
                   <div className="h-32 bg-muted relative">
                     <img src={service.image || "/seed/fleet.jpg"} className="w-full h-full object-cover" alt="" />

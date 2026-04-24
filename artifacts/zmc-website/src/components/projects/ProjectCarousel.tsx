@@ -1,11 +1,11 @@
 import { useCallback, useEffect, useState } from "react";
 import useEmblaCarousel from "embla-carousel-react";
 import Autoplay from "embla-carousel-autoplay";
-import { ProjectCategory } from "@workspace/api-client-react/src/generated/api.schemas";
+import { ProjectCategory, Project } from "@workspace/api-client-react/src/generated/api.schemas";
 import { useListProjects, getListProjectsQueryKey } from "@workspace/api-client-react";
 import { ProjectCard } from "./ProjectCard";
 import { Button } from "@/components/ui/button";
-import { ChevronLeft, ChevronRight, Loader2 } from "lucide-react";
+import { ChevronLeft, ChevronRight } from "lucide-react";
 import { Skeleton } from "@/components/ui/skeleton";
 
 interface ProjectCarouselProps {
@@ -18,6 +18,15 @@ export function ProjectCarousel({ category, onEdit }: ProjectCarouselProps) {
     { category }, 
     { query: { queryKey: getListProjectsQueryKey({ category }) } }
   );
+  const normalizedProjects: Project[] = Array.isArray(projects)
+    ? projects
+    : Array.isArray((projects as { data?: unknown })?.data)
+      ? ((projects as { data: Project[] }).data ?? [])
+      : Array.isArray((projects as { projects?: unknown })?.projects)
+        ? ((projects as { projects: Project[] }).projects ?? [])
+        : Array.isArray((projects as { items?: unknown })?.items)
+          ? ((projects as { items: Project[] }).items ?? [])
+          : [];
 
   const [emblaRef, emblaApi] = useEmblaCarousel(
     { align: "start", loop: true, skipSnaps: false },
@@ -55,7 +64,7 @@ export function ProjectCarousel({ category, onEdit }: ProjectCarouselProps) {
     );
   }
 
-  if (!projects || projects.length === 0) {
+  if (normalizedProjects.length === 0) {
     return (
       <div className="py-12 text-center text-muted-foreground border border-dashed rounded-xl bg-muted/20">
         <p>No projects found in this category.</p>
@@ -67,7 +76,7 @@ export function ProjectCarousel({ category, onEdit }: ProjectCarouselProps) {
     <div className="relative group/carousel">
       <div className="overflow-hidden py-4 -mx-4 px-4" ref={emblaRef}>
         <div className="flex flex-row gap-4 sm:gap-6 touch-pan-y" style={{ backfaceVisibility: "hidden" }}>
-          {projects.map((project) => (
+          {normalizedProjects.map((project) => (
             <div 
               key={project.id} 
               className="flex-none w-full sm:w-1/2 md:w-1/3 lg:w-1/4 min-w-0 transform-gpu"
@@ -78,7 +87,7 @@ export function ProjectCarousel({ category, onEdit }: ProjectCarouselProps) {
         </div>
       </div>
 
-      {projects.length > 1 && (
+      {normalizedProjects.length > 1 && (
         <>
           <div className="hidden sm:block absolute top-1/2 -left-4 -translate-y-1/2 z-10 opacity-0 group-hover/carousel:opacity-100 transition-opacity">
             <Button

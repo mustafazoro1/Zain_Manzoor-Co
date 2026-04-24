@@ -37,6 +37,18 @@ Shared packages:
 - Schema push: `pnpm --filter @workspace/db push`.
 - Seed (idempotent): `pnpm --filter @workspace/api-server exec tsx src/seed.ts`.
 
+## Deploy (Netlify + API)
+
+- Netlify hosts the frontend only. Deploy `artifacts/api-server` separately (Render/Railway/Fly/etc).
+- Set `VITE_API_BASE_URL` in Netlify to your API URL.
+- Configure API env:
+  - `DATABASE_URL`
+  - `ADMIN_PASSWORD`
+  - `SESSION_SECRET`
+  - `FRONTEND_ORIGIN=https://<your-netlify-site>`
+  - `SESSION_COOKIE_SAMESITE=none`
+  - `SESSION_COOKIE_SECURE=true`
+
 ## Notes
 
 - Seed images live at `artifacts/zmc-website/public/seed/*.jpg` and are referenced as `/seed/*.jpg` in DB rows.

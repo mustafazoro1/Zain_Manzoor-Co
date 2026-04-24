@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { Link } from "wouter";
 import { useGetContent } from "@workspace/api-client-react";
+import { Service } from "@workspace/api-client-react/src/generated/api.schemas";
 import { ProjectCarousel } from "@/components/projects/ProjectCarousel";
 import { ServiceCard } from "@/components/services/ServiceCard";
 import { useListServices, getGetContentQueryKey } from "@workspace/api-client-react";
@@ -16,6 +17,15 @@ export default function HomePage() {
   const { data: heroData } = useGetContent("hero", { query: { queryKey: getGetContentQueryKey("hero") }});
   const { data: aboutData } = useGetContent("about", { query: { queryKey: getGetContentQueryKey("about") }});
   const { data: services } = useListServices();
+  const normalizedServices: Service[] = Array.isArray(services)
+    ? services
+    : Array.isArray((services as { data?: unknown })?.data)
+      ? ((services as { data: Service[] }).data ?? [])
+      : Array.isArray((services as { services?: unknown })?.services)
+        ? ((services as { services: Service[] }).services ?? [])
+        : Array.isArray((services as { items?: unknown })?.items)
+          ? ((services as { items: Service[] }).items ?? [])
+          : [];
 
   const hero = heroData?.data || {
     title: "Building the Infrastructure of Tomorrow",
@@ -163,7 +173,7 @@ export default function HomePage() {
           </div>
           
           <div className="grid md:grid-cols-3 gap-8">
-            {services?.slice(0, 3).map(service => (
+            {normalizedServices.slice(0, 3).map(service => (
               <ServiceCard key={service.id} service={service} />
             ))}
           </div>

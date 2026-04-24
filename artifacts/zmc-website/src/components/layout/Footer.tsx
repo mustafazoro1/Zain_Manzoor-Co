@@ -2,6 +2,7 @@ import { Link } from "wouter";
 import logo from "@assets/Gemini_Generated_Image_a5dgaaa5dgaaa5dg_1776973084293.png";
 import { Mail, Phone, MapPin, Linkedin, Facebook, Twitter, Instagram } from "lucide-react";
 import { useGetContent, useListServices, getGetContentQueryKey } from "@workspace/api-client-react";
+import { Service } from "@workspace/api-client-react/src/generated/api.schemas";
 
 export default function Footer() {
   const { data: services } = useListServices();
@@ -29,7 +30,16 @@ export default function Footer() {
     { url: instagramUrl, Icon: Instagram, label: "Instagram" },
   ].filter(s => s.url);
 
-  const topServices = (services || []).slice(0, 6);
+  const normalizedServices: Service[] = Array.isArray(services)
+    ? services
+    : Array.isArray((services as { data?: unknown })?.data)
+      ? ((services as { data: Service[] }).data ?? [])
+      : Array.isArray((services as { services?: unknown })?.services)
+        ? ((services as { services: Service[] }).services ?? [])
+        : Array.isArray((services as { items?: unknown })?.items)
+          ? ((services as { items: Service[] }).items ?? [])
+          : [];
+  const topServices = normalizedServices.slice(0, 6);
 
   return (
     <footer className="bg-primary text-primary-foreground border-t border-primary-foreground/10 py-16 mt-auto">

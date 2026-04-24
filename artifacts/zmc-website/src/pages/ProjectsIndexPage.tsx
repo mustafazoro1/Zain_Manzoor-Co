@@ -17,6 +17,15 @@ export default function ProjectsIndexPage() {
   const { data: projects, isLoading } = useListProjects({}, {
     query: { queryKey: getListProjectsQueryKey() }
   });
+  const normalizedProjects: Project[] = Array.isArray(projects)
+    ? projects
+    : Array.isArray((projects as { data?: unknown })?.data)
+      ? ((projects as { data: Project[] }).data ?? [])
+      : Array.isArray((projects as { projects?: unknown })?.projects)
+        ? ((projects as { projects: Project[] }).projects ?? [])
+        : Array.isArray((projects as { items?: unknown })?.items)
+          ? ((projects as { items: Project[] }).items ?? [])
+          : [];
 
   const handleEdit = useCallback((project: Project) => {
     setEditingProject(project);
@@ -28,9 +37,9 @@ export default function ProjectsIndexPage() {
     setIsDialogOpen(true);
   }, []);
 
-  const completed = projects?.filter(p => p.category === "completed") || [];
-  const inProgress = projects?.filter(p => p.category === "in_progress") || [];
-  const upcoming = projects?.filter(p => p.category === "upcoming") || [];
+  const completed = normalizedProjects.filter(p => p.category === "completed");
+  const inProgress = normalizedProjects.filter(p => p.category === "in_progress");
+  const upcoming = normalizedProjects.filter(p => p.category === "upcoming");
 
   const ProjectGrid = ({ items, limit = 6 }: { items: Project[], limit?: number }) => {
     if (isLoading) {

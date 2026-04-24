@@ -16,6 +16,15 @@ export default function ServicesPage() {
   const { data: services, isLoading } = useListServices({}, {
     query: { queryKey: getListServicesQueryKey() }
   });
+  const normalizedServices: Service[] = Array.isArray(services)
+    ? services
+    : Array.isArray((services as { data?: unknown })?.data)
+      ? ((services as { data: Service[] }).data ?? [])
+      : Array.isArray((services as { services?: unknown })?.services)
+        ? ((services as { services: Service[] }).services ?? [])
+        : Array.isArray((services as { items?: unknown })?.items)
+          ? ((services as { items: Service[] }).items ?? [])
+          : [];
 
   const handleEdit = (service: Service) => {
     setEditingService(service);
@@ -52,9 +61,9 @@ export default function ServicesPage() {
           <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-8">
             {[1, 2, 3, 4, 5, 6].map(i => <Skeleton key={i} className="h-96 w-full rounded-xl" />)}
           </div>
-        ) : services && services.length > 0 ? (
+        ) : normalizedServices.length > 0 ? (
           <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-8">
-            {services.map(s => (
+            {normalizedServices.map(s => (
               <ServiceCard key={s.id} service={s} onEdit={handleEdit} />
             ))}
           </div>
